@@ -72,4 +72,31 @@ return {
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     opts = {},
   },
+
+  {
+    "williamboman/mason.nvim",
+    opts = function(_, opts)
+      opts.ensure_installed = vim.list_extend(opts.ensure_installed or {}, {
+        -- LSP servers
+        "html-lsp",
+        "css-lsp",
+        "lua-language-server",
+        "clangd",
+        "ty",
+        "rust-analyzer",
+        "taplo",
+        "json-lsp",
+        "yaml-language-server",
+        "bash-language-server",
+        "marksman",
+
+        -- Formatters
+        "stylua",
+        "clang-format",
+        "ruff",
+        "prettier",
+        "shfmt",
+      })
+    end,
+  },
 }

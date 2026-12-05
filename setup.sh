@@ -24,6 +24,8 @@ curl -fsSL https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"
 mise install
 
+tldr --update
+
 # Set fish as default shell and launch it
 if FISH="$(command -v fish)"; then
     grep -qxF "$FISH" /etc/shells || printf '%s\n' "$FISH" | sudo tee -a /etc/shells >/dev/null
